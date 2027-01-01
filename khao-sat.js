@@ -128,7 +128,7 @@
       }
     }
     var xaNhat = 0, trangThai = el('p', { class: 'trang-thai', role: 'status', text: p.daXem ? 'Bạn đã xem hết video.' : 'Bấm nút để bắt đầu xem.' });
-    var v = el('video', { src: VIDEO[p.dk] + '?v=1', playsinline: '', 'webkit-playsinline': '', preload: 'auto', disablepictureinpicture: '', controlslist: 'nodownload noplaybackrate' });
+    var v = el('video', { src: VIDEO[p.dk] + '?v=2', playsinline: '', 'webkit-playsinline': '', preload: 'auto', disablepictureinpicture: '', controlslist: 'nodownload noplaybackrate' });
     var choi = el('button', { type: 'button', class: 'choi', text: p.daXem ? 'Xem lại' : 'Xem video', onclick: function () {
       if (v.error) v.load();
       v.play().catch(function () { trangThai.textContent = 'Video chưa phát được. Bạn bấm lại nút giúp mình nhé.'; });
@@ -139,7 +139,10 @@
 
     v.oncontextmenu = function (e) { e.preventDefault(); };
     v.onclick = function () { if (!v.paused) v.pause(); };
-    v.onplaying = function () { choi.hidden = true; };
+    v.onplaying = function () {
+      choi.hidden = true;
+      v.parentNode.scrollIntoView({ block: 'center' });   // thấy trọn video, kể cả phần chữ ở đáy
+    };
     v.onpause = function () { if (!v.ended) { choi.textContent = 'Xem tiếp'; choi.hidden = false; } };
     v.onratechange = function () { if (v.playbackRate !== 1) v.playbackRate = 1; };
     v.ontimeupdate = function () {

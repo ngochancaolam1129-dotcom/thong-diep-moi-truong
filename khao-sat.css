@@ -36,7 +36,7 @@ legend+*{clear:both}
 .nut button:last-child{margin-left:auto}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible{outline:3px solid #8fc9ae;outline-offset:2px}
-.khung{position:relative;width:min(100%,calc(72vh*9/16));aspect-ratio:9/16;margin:0 auto 10px;background:#0c1410;border-radius:12px;overflow:hidden}
+.khung{position:relative;width:min(100%,calc(92vh*6/13));width:min(100%,calc(92svh*6/13));aspect-ratio:6/13;margin:0 auto 10px;background:#0c1410;border-radius:12px;overflow:hidden}
 .khung video{width:100%;height:100%;display:block;object-fit:contain}
 .khung .choi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 .trang-thai{text-align:center;font-size:14.5px;color:var(--nhat);min-height:1.6em}
