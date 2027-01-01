@@ -3,7 +3,6 @@
   var KS = window.KS, API = (window.DIA_CHI_LUU || '').trim(), KHOA = 'ks.phien.v1';
   var app = document.getElementById('app');
   var VIDEO = { C1: 'video/v1.mp4', C2: 'video/v2.mp4', C3: 'video/v3.mp4', C4: 'video/v4.mp4' };
-  var P_VIDEO = KS.trang.findIndex(function (t) { return t.video; });
 
   // Phiên đang làm: nhớ trong trình duyệt để tải lại trang vẫn giữ đúng điều kiện và câu trả lời.
   function phienMoi() { return { id: 'p' + maNgauNhien(), trang: 0, tl: {}, dk: null, daXem: false }; }
@@ -82,13 +81,15 @@
     }
     nut = nut.concat(t.cau.map(veCau));
     var cuoi = p.trang === KS.trang.length - 1;
-    // Không quay lại được trang video sau khi đã qua, để ai cũng chỉ xem một lượt trước khi trả lời.
-    var lui = p.trang > 0 && p.trang !== P_VIDEO + 1;
     nut.push(el('div', { class: 'nut' }, [
-      lui ? el('button', { type: 'button', class: 'phu', text: 'Quay lại', onclick: function () { p.trang--; luu(); veTrang(); } }) : null,
+      p.trang > 0 ? nutLui() : null,
       el('button', { type: 'button', text: cuoi ? 'Gửi câu trả lời' : 'Tiếp tục', onclick: function () { tiep(t, cuoi); } })
     ]));
     ve(nut, p.trang / KS.trang.length * 100);
+  }
+
+  function nutLui(truoc) {
+    return el('button', { type: 'button', class: 'phu', text: 'Quay lại', onclick: function () { if (truoc) truoc(); p.trang--; luu(); veTrang(); } });
   }
 
   function tiep(t, cuoi) {
@@ -163,7 +164,7 @@
     if (p.daXem) xaNhat = Infinity;
 
     ve([el('h2', { text: t.phan })].concat(t.moDau.map(function (x) { return el('p', { text: x }); }), [
-      el('div', { class: 'khung' }, [v, choi]), trangThai, xacNhan, el('div', { class: 'nut' }, [nutTiep])
+      el('div', { class: 'khung' }, [v, choi]), trangThai, xacNhan, el('div', { class: 'nut' }, [nutLui(function () { v.pause(); }), nutTiep])
     ]), p.trang / KS.trang.length * 100);
   }
 
