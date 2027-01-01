@@ -32,6 +32,8 @@
     window.scrollTo(0, 0); app.focus({ preventScroll: true });
   }
 
+  function hinhMoDau() { return el('img', { class: 'mo-dau', src: 'hinh/mo-dau.svg', alt: '', width: 1280, height: 480 }); }
+
   function cho(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function goi(du) {
     if (!API) {
@@ -73,7 +75,7 @@
   function veTrang() {
     var t = KS.trang[p.trang];
     if (t.video) return veVideo(t);
-    var nut = [p.trang === 0 ? el('h1', { text: KS.tieuDe }) : el('h2', { text: t.phan })];
+    var nut = p.trang === 0 ? [hinhMoDau(), el('h1', { text: KS.tieuDe })] : [el('h2', { text: t.phan })];
     (t.moDau || []).forEach(function (x) { nut.push(el('p', { text: x })); });
     if (t.cau.some(function (c) { return c.likert; })) {
       nut.push(el('p', { class: 'chu-thich', text: 'Thang đo: ' + KS.likert.map(function (x, i) { return (i + 1) + ' = ' + x; }).join('; ') + '.' }));
@@ -106,7 +108,7 @@
     p.trang++; luu(); veTrang();
   }
 
-  function veThongBao(chu) { ve([el('h1', { text: 'Cảm ơn bạn' }), el('p', { text: chu })], 100); }
+  function veThongBao(chu) { ve([hinhMoDau(), el('h1', { text: 'Cảm ơn bạn' }), el('p', { text: chu })], 100); }
   function veCho(chu) { ve([el('p', { role: 'status', text: chu })], p.trang / KS.trang.length * 100); }
   function veLoi(chu, lamLai) {
     ve([el('h2', { text: 'Chưa kết nối được' }), el('p', { text: chu }),
@@ -169,7 +171,7 @@
       return veLoi('Câu trả lời chưa gửi được nhưng vẫn còn trên máy của bạn. Bạn kiểm tra mạng rồi bấm “Thử lại” nhé.', gui);
     }
     xoaPhien(); p = phienMoi();
-    ve([el('h1', { text: 'Cảm ơn bạn' })].concat(KS.ketThuc.map(function (x) { return el('p', { text: x }); })), 100);
+    ve([hinhMoDau(), el('h1', { text: 'Cảm ơn bạn' })].concat(KS.ketThuc.map(function (x) { return el('p', { text: x }); })), 100);
   }
 
   document.getElementById('thu').hidden = !!API;
