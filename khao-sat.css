@@ -1,14 +1,20 @@
 :root{--nen:#f6f8f6;--chu:#17251f;--nhat:#56665f;--vien:#d5ded9;--xanh:#1f7a55;--dam:#145c40;--nhe:#e7f4ed;--loi:#b42318}
 *{box-sizing:border-box}
-body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{min-height:100%;background:linear-gradient(#e3f1f3,#f3f8ee 70%) fixed}
+body{margin:0;min-height:100vh;color:var(--chu);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input{font:inherit;color:inherit}
 [hidden]{display:none!important}
 #thu{background:#fff1d6;color:#7a4300;text-align:center;padding:8px 16px;font-size:14px}
 .tien{position:sticky;top:0;height:5px;background:#dfe7e2;z-index:2}
 .tien i{display:block;height:100%;width:0;background:var(--xanh);transition:width .25s}
-main{max-width:640px;margin:0 auto;padding:28px 18px 56px;outline:0}
+/* Đồi cây đứng yên ở chân màn hình; nội dung nằm trên tấm trắng nên chữ luôn dễ đọc. */
+body::before{content:"";position:fixed;inset:auto 0 0;height:min(46vh,420px);background:url(hinh/nen.svg) center bottom/cover no-repeat;z-index:-1;pointer-events:none}
+main{max-width:680px;margin:28px auto 120px;padding:28px 32px 32px;outline:0;background:#fff;border-radius:18px;box-shadow:0 10px 34px #1c4a3418;overflow:hidden}
+.mo-dau{display:block;width:calc(100% + 64px);height:220px;object-fit:cover;object-position:center bottom;margin:-28px -32px 24px}
+@media (max-width:720px){main{margin:14px 10px 96px;padding:22px 16px 24px;border-radius:14px}.mo-dau{width:calc(100% + 32px);height:150px;margin:-22px -16px 20px}}
 h1{font-size:24px;line-height:1.35;margin:0 0 16px;text-wrap:balance}
 h2{font-size:19px;line-height:1.4;margin:0 0 12px;color:var(--dam)}
+h2::before{content:"";display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-3px;background:url(hinh/la.svg) center/contain no-repeat}
 p{margin:0 0 14px}
 fieldset{border:1px solid var(--vien);border-radius:12px;background:#fff;margin:0 0 16px;padding:18px 16px 16px;min-width:0}
 fieldset.thieu{border-color:var(--loi)}
