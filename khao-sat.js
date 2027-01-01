@@ -106,7 +106,6 @@
     var loai = t.cau.find(function (c) { return c.diTiep && c.diTiep.indexOf(p.tl[c.ma]) < 0; });
     if (loai) { xoaPhien(); p = phienMoi(); return veThongBao(loai.ma === 'DT' ? KS.khongDongY : KS.dungSom); }
     if (cuoi) return gui();
-    if (t.video) p.quaVideo = true;
     p.trang++; luu(); veTrang();
   }
 
@@ -118,11 +117,6 @@
   }
 
   async function veVideo(t) {
-    // Đã sang phần trả lời rồi quay lại: không chiếu lại video, để ai cũng trả lời sau đúng một lần xem.
-    if (p.quaVideo) {
-      return ve([el('h2', { text: t.phan }), el('p', { text: 'Bạn đã xem video rồi. Bạn bấm “Tiếp tục” để trả lời tiếp nhé.' }),
-        el('div', { class: 'nut' }, [nutLui(), el('button', { type: 'button', text: 'Tiếp tục', onclick: function () { tiep(t, false); } })])], p.trang / KS.trang.length * 100);
-    }
     if (!p.daXem) {
       veCho('Đang chuẩn bị video cho bạn…');
       try {
