@@ -45,7 +45,7 @@ window.KS = {
       cau: [
         { ma: 'AC1', hoi: 'Video có nhắc đến việc mang theo những vật dụng nào?', chon: ['Bình nước và túi riêng', 'Hộp cơm và đũa riêng', 'Áo mưa và khẩu trang', 'Tôi không nhớ'] },
         { ma: 'AC2', hoi: 'Tài khoản đăng video có tên là gì?', chon: ['Góc Xanh Thành Phố', 'Sống Xanh Mỗi Ngày', 'Xanh Sài Gòn', 'Tôi không nhớ'] },
-        { ma: 'AC3', hoi: 'Trong video bạn vừa xem, có xuất hiện dòng thông báo cho biết nội dung do AI tạo ra không?', chon: ['Có', 'Không', 'Tôi không nhớ'] }
+        { ma: 'AC3', hoi: 'Ở cuối video, người xem được kêu gọi làm gì?', chon: ['Chia sẻ mẹo giảm rác thải nhựa ở phần bình luận', 'Đăng ký tham gia buổi nhặt rác', 'Quyên góp cho quỹ môi trường', 'Tôi không nhớ'] }
       ]
     },
     {
