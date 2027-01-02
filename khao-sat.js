@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var KS = window.KS, API = (window.DIA_CHI_LUU || '').trim(), KHOA = 'ks.phien.v1';
+  var KS = window.KS, API = (window.DIA_CHI_LUU || '').trim(), KHOA = 'ks.phien.v2';
   var app = document.getElementById('app');
   var VIDEO = { C1: 'video/v1.mp4', C2: 'video/v2.mp4', C3: 'video/v3.mp4', C4: 'video/v4.mp4' };
 
@@ -170,7 +170,7 @@
 
   async function gui() {
     veCho('Đang gửi câu trả lời…');
-    try { await goi({ viec: 'nop', id: p.id, traLoi: p.tl }); }
+    try { await goi({ viec: 'nop', ban: 2, id: p.id, traLoi: p.tl }); }
     catch (e) {
       return veLoi('Câu trả lời chưa gửi được nhưng vẫn còn trên máy của bạn. Bạn kiểm tra mạng rồi bấm “Thử lại” nhé.', gui);
     }
