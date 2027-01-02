@@ -28,8 +28,8 @@ window.KS = {
       cau: [
         { ma: 'MC_F1', hoi: 'Thông điệp trong video này nhấn mạnh những kết quả tích cực đạt được khi giảm sử dụng đồ nhựa dùng một lần.', likert: true },
         { ma: 'MC_F2', hoi: 'Hình ảnh trong video này cho thấy kênh rạch và đường phố của thành phố sạch sẽ, thông thoáng.', likert: true },
-        { ma: 'MC_AI1', hoi: 'Khi xem video này, tôi nhận thấy có hiển thị nội dung do AI tạo ra.', likert: true },
-        { ma: 'MC_AI2', hoi: 'Video này minh bạch với người xem về cách nội dung được tạo ra.', likert: true }
+        { ma: 'MC_AI1', hoi: 'Video này có gắn nhãn thông báo nội dung do AI tạo ra.', likert: true },
+        { ma: 'MC_AI2', hoi: 'Thông tin về việc sử dụng AI được hiển thị rõ ràng trên video này.', likert: true }
       ]
     },
     {
